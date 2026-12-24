@@ -3,117 +3,160 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alexis Marcelo Perissé</title>
-<meta name="description" content="Publicaciones del Prof. Alexis Marcelo Perissé. Matemática 1 a 5, para la escuela secundaria: los videos de cada libro e Intensificá, para avanzar a tu ritmo en cada capítulo.">
+<title>Serie Matemática · Editorial Aula Taller</title>
+<meta name="description" content="Serie Matemática, de Editorial Aula Taller: cinco libros para la escuela secundaria, con videos, ejercicios y un espacio en internet para cada capítulo.">
+<meta property="og:title" content="Serie Matemática · Editorial Aula Taller">
+<meta property="og:description" content="Explorar, entender, crear. Cinco libros para la escuela secundaria.">
+<meta property="og:image" content="https://aperisse.com.ar/img/compartir.png">
 <link rel="icon" href="conejo.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;900&display=swap">
 <style>
-:root{color-scheme:only light;--tinta:#111;--lado:max(5vw,18px)}
+:root{color-scheme:only light;--tinta:#111;--azul:#1f4fc4;--lado:max(5vw,18px)}
 *{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
 body{margin:0;background:#fff;color:var(--tinta);font:17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p{margin:0}
-h1,h2,h3{font-weight:900;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-weight:900;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
 a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+section,header{padding:clamp(40px,6vw,88px) var(--lado)}
+h2{font-size:clamp(30px,4vw,52px)}
+h2+p{margin-top:14px;max-width:56ch;font-size:clamp(17px,1.5vw,20px)}
 
-header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(12px,5vw,80px);padding:clamp(28px,5vw,64px) var(--lado) 0}
-header div{align-self:center;padding-bottom:clamp(28px,5vw,64px)}
-h1{font-size:clamp(36px,7.4vw,92px)}
-header p{margin-top:18px;max-width:34ch;font-size:clamp(17px,1.7vw,21px)}
-.conejo{align-self:end;width:clamp(120px,25vw,300px);aspect-ratio:1/1.12;object-fit:cover;object-position:top}
+header{padding-top:clamp(24px,3vw,40px);padding-bottom:clamp(36px,4vw,60px)}
+.arriba{display:flex;justify-content:space-between;gap:16px;align-items:center;font-weight:600;font-size:16px}
+.arriba a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.titulo{display:grid;gap:14px 5vw;margin:clamp(18px,2.4vw,34px) 0 clamp(26px,2.8vw,40px)}
+h1{font-size:clamp(44px,8.2vw,118px);letter-spacing:-.05em;line-height:.95}
+.titulo p{font-size:clamp(18px,1.6vw,22px);line-height:1.4}
+.titulo b{display:block;font-size:1.25em;font-weight:900;letter-spacing:-.03em}
+.tapas{display:flex}
+.tapas a{flex:0 0 auto;width:44%;margin-left:-30%;box-shadow:-6px 0 18px #0005;transition:transform .2s}
+.tapas a:first-child{margin-left:0}
 
-h2{font-size:clamp(26px,3vw,38px);padding:clamp(28px,4vw,48px) var(--lado) 8px;border-top:3px solid var(--tinta)}
-.nota{padding:0 var(--lado) clamp(24px,3vw,36px);max-width:calc(62ch + 2*var(--lado))}
+.video{background:#111;color:#fff;display:grid;gap:28px}.video[hidden]{display:none}
+.video video,.video .lugar{width:100%;aspect-ratio:16/9;background:#2a2a2a;border-radius:12px;display:grid;place-items:center}
 
-.libros{display:grid}
-article{display:grid;grid-template-columns:clamp(116px,27vw,190px) minmax(0,1fr);gap:clamp(16px,4vw,36px);align-items:center;background:var(--c);color:#fff;padding:26px var(--lado)}
-.tapa{position:relative;container-type:inline-size;aspect-ratio:5/7;background:#fff;color:#111;font-weight:900;letter-spacing:-.04em;line-height:1;box-shadow:0 10px 22px #0004}
-.tapa>*{position:absolute;left:9%}
-.tapa small{top:7%;font-size:5cqw;font-weight:600;letter-spacing:0}
-.tapa b{top:17%;font-size:14.3cqw}
-.tapa strong{top:31%;font-size:37cqw}
-.tapa img{left:auto;right:8%;bottom:7%;width:46%}
-h3{font-size:27px}
-.datos p{margin:8px 0 16px;font-size:16px;line-height:1.45}
-.boton{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin:0 6px 8px 0;padding:0 14px;border:2px solid #fff;border-radius:8px;background:#fff;color:var(--c);font-weight:600;text-decoration:none}
-.linea{background:none;color:#fff}
-.boton:hover{text-decoration:underline;text-underline-offset:3px}
+.dentro{background:var(--azul);color:#fff}
+.pasos{display:grid;gap:36px;margin-top:clamp(28px,3.5vw,52px)}
+.pasos img{width:100%;box-shadow:0 14px 30px #0005}
+figcaption{margin-bottom:16px}
+figcaption b,.enlinea b{display:block;font-size:26px;font-weight:900;letter-spacing:-.03em;line-height:1.15;margin-bottom:4px}
 
-footer{padding:clamp(28px,4vw,48px) var(--lado);font-size:15px}
+.enlinea ul{list-style:none;margin:clamp(28px,3.5vw,52px) 0 0;padding:0;display:grid;gap:40px}
+.marco{height:clamp(250px,21.5vw,330px);margin-bottom:18px;border-radius:14px;background:var(--f);display:flex;justify-content:center;gap:12px;padding:22px 16px 0;overflow:hidden}
+.marco img{align-self:flex-start;width:min(48%,230px);border-radius:10px 10px 0 0;box-shadow:0 8px 24px #0003;background:#fff}
+.marco .solo{width:min(74%,290px)}
 
-@media(min-width:1000px){
-  .libros{grid-template-columns:repeat(5,minmax(0,1fr))}
-  article{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start;gap:24px;padding:36px clamp(16px,1.8vw,30px)}
-  article:first-child{padding-left:var(--lado)}article:last-child{padding-right:var(--lado)}
-  .libros{grid-template-columns:calc(20% + 2vw) repeat(3,minmax(0,1fr)) calc(20% + 2vw)}
-  .datos{display:flex;flex-direction:column;height:100%}.datos p{flex:1}.boton{margin-right:0}
+.libros{display:grid;padding:0}
+article{background:var(--c);color:#fff;padding:30px var(--lado) 34px;display:flex;flex-direction:column;gap:12px}
+h3{font-size:30px}
+article p{flex:1}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+nav a{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 14px;border:2px solid #fff;border-radius:8px;font-weight:600;text-decoration:none}
+nav a:hover{text-decoration:underline;text-underline-offset:3px}
+.lleno{background:#fff;color:var(--c)}
+#libros{padding-top:0;padding-bottom:clamp(24px,3vw,40px)}
+
+footer{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:clamp(30px,4vw,52px) var(--lado) 0;overflow:hidden}
+footer p{padding-bottom:clamp(30px,4vw,52px)}
+footer b{display:block;font-size:20px;letter-spacing:-.02em}
+footer img{width:120px;height:130px;object-fit:cover;object-position:top}
+
+@media(hover:hover){.tapas a:hover{transform:translateY(-10px)}}
+@media(min-width:760px){
+  .titulo{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+  .tapas{gap:clamp(12px,1.6vw,26px)}
+  .tapas a,.tapas a:first-child{flex:1;width:auto;margin:0;box-shadow:0 12px 26px #0004}
+  .pasos,.enlinea ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+  .video{grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;gap:5vw}
 }
+@media(max-width:1099px) and (min-width:760px){nav a{flex:0 0 150px}}
+@media(min-width:1100px){
+  .libros{grid-template-columns:repeat(5,minmax(0,1fr))}
+  article{padding:34px clamp(16px,1.6vw,28px) 40px}
+  h3 span{display:block;font-size:22px;letter-spacing:-.03em}h3{font-size:84px;line-height:.95}
+  nav{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tapas a{transition:none}}
 </style>
 </head>
 <body>
 <header>
-  <div>
-    <h1>Alexis Marcelo Perissé</h1>
-    <p>Profesor y autor de libros para la escuela secundaria.</p>
+  <div class="arriba"><span>Editorial Aula Taller</span><a href="#libros">Ya tengo el libro</a></div>
+  <div class="titulo">
+    <h1>Serie Matemática</h1>
+    <p><b>Explorar, entender, crear.</b>Cinco libros para la escuela secundaria.</p>
   </div>
-  <img class="conejo" src="conejo.png" alt="El Conejo Matemático, con galera y varita">
+  <div class="tapas">
+<a href="#m1"><img src="img/tapa-1.webp" width="640" height="896" alt="Tapa de Matemática 1"></a>
+<a href="#m2"><img src="img/tapa-2.webp" width="640" height="896" alt="Tapa de Matemática 2"></a>
+<a href="#m3"><img src="img/tapa-3.webp" width="640" height="896" alt="Tapa de Matemática 3"></a>
+<a href="#m4"><img src="img/tapa-4.webp" width="640" height="896" alt="Tapa de Matemática 4"></a>
+<a href="#m5"><img src="img/tapa-5.webp" width="640" height="896" alt="Tapa de Matemática 5"></a>
+  </div>
 </header>
 
 <main>
-  <!-- Cada publicación o colección es una sección con su h2. Para sumar otra, agregar una sección debajo de esta. -->
-  <section>
-    <h2>Matemática 1 a 5</h2>
-    <p class="nota">En "Intensificá" avanzás a tu ritmo en cada capítulo, con videos, práctica y modelo de examen. En "Videos" están los que abren los códigos QR del libro.</p>
-    <div class="libros">
-    <article style="--c:#1f4fc4">
-      <div class="tapa" aria-hidden="true"><small>Editorial Aula Taller</small><b>Matemática</b><strong>1</strong><img src="conejo.png" alt=""></div>
-      <div class="datos">
-        <h3>Matemática 1</h3>
-        <p>Números enteros y racionales, ecuaciones, proporcionalidad, triángulos, Pitágoras y estadística.</p>
-        <a class="boton" href="matematica-1/intensifica/" aria-label="Intensificá Matemática 1">Intensificá</a>
-        <a class="boton linea" href="matematica-1/" aria-label="Videos de Matemática 1">Videos</a>
-      </div>
-    </article>
-    <article style="--c:#a8246a">
-      <div class="tapa" aria-hidden="true"><small>Editorial Aula Taller</small><b>Matemática</b><strong>2</strong><img src="conejo.png" alt=""></div>
-      <div class="datos">
-        <h3>Matemática 2</h3>
-        <p>Potencias, irracionales, rectas y sistemas, semejanza, cuerpos y probabilidad.</p>
-        <a class="boton" href="matematica-2/intensifica/" aria-label="Intensificá Matemática 2">Intensificá</a>
-        <a class="boton linea" href="matematica-2/" aria-label="Videos de Matemática 2">Videos</a>
-      </div>
-    </article>
-    <article style="--c:#08706a">
-      <div class="tapa" aria-hidden="true"><small>Editorial Aula Taller</small><b>Matemática</b><strong>3</strong><img src="conejo.png" alt=""></div>
-      <div class="datos">
-        <h3>Matemática 3</h3>
-        <p>Radicales, función cuadrática, trigonometría, combinatoria y probabilidad condicional.</p>
-        <a class="boton" href="matematica-3/intensifica/" aria-label="Intensificá Matemática 3">Intensificá</a>
-        <a class="boton linea" href="matematica-3/" aria-label="Videos de Matemática 3">Videos</a>
-      </div>
-    </article>
-    <article style="--c:#b04408">
-      <div class="tapa" aria-hidden="true"><small>Editorial Aula Taller</small><b>Matemática</b><strong>4</strong><img src="conejo.png" alt=""></div>
-      <div class="datos">
-        <h3>Matemática 4</h3>
-        <p>Sucesiones, exponencial y logaritmos, polinomios, seno y coseno, lugares geométricos.</p>
-        <a class="boton" href="matematica-4/intensifica/" aria-label="Intensificá Matemática 4">Intensificá</a>
-        <a class="boton linea" href="matematica-4/" aria-label="Videos de Matemática 4">Videos</a>
-      </div>
-    </article>
-    <article style="--c:#5b35a8">
-      <div class="tapa" aria-hidden="true"><small>Editorial Aula Taller</small><b>Matemática</b><strong>5</strong><img src="conejo.png" alt=""></div>
-      <div class="datos">
-        <h3>Matemática 5</h3>
-        <p>Funciones, límite y derivada, vectores, cónicas, números complejos y distribución normal.</p>
-        <a class="boton" href="matematica-5/intensifica/" aria-label="Intensificá Matemática 5">Intensificá</a>
-        <a class="boton linea" href="matematica-5/" aria-label="Videos de Matemática 5">Videos</a>
-      </div>
-    </article>
+  <!-- VIDEO DE PRESENTACIÓN. Cuando esté: poner img/presentacion.mp4 y su imagen, cambiar el .lugar por
+       <video controls playsinline preload="none" poster="img/presentacion.jpg" src="img/presentacion.mp4"></video> y sacar "hidden". -->
+  <section class="video" id="video" hidden>
+    <div><h2>Conocé la serie</h2><p>Cómo son los libros y cómo se usan, en un video corto.</p></div>
+    <div class="lugar">Acá va el video</div>
+  </section>
+
+  <section class="dentro">
+    <h2>Así son los libros por dentro</h2>
+    <p>Invitan a descubrir por qué funcionan las reglas, a hacerse buenas preguntas, a imaginar respuestas y a ponerlas a prueba.</p>
+    <div class="pasos">
+      <figure><figcaption><b>Explorar</b>Cada capítulo abre con una pregunta.</figcaption><img loading="lazy" src="img/pagina-explorar.webp" width="840" height="1176" alt="Apertura del capítulo 9 de Matemática 1: lavar 1 prenda sale $9.000 y lavar 2 sale $12.000. ¿Cómo puede ser?"></figure>
+      <figure><figcaption><b>Entender</b>Las ideas se ven en gráficos y dibujos.</figcaption><img loading="lazy" src="img/pagina-entender.webp" width="840" height="1176" alt="Página sobre función lineal, con un gráfico de barras y un gráfico de rectas"></figure>
+      <figure><figcaption><b>Crear</b>Cada bloque cierra con un proyecto.</figcaption><img loading="lazy" src="img/pagina-crear.webp" width="840" height="1176" alt="Proyecto integrador: agua de lluvia para la huerta"></figure>
     </div>
   </section>
+
+  <section class="enlinea">
+    <h2>El libro sigue en el celular</h2>
+    <p>Se abre con los códigos QR del libro, sin registrarse.</p>
+    <ul>
+      <li><div class="marco" style="--f:#f6d9e8"><img loading="lazy" src="img/ruta.webp" width="640" height="906" alt="Mi ruta: los temas del capítulo, en orden"><img loading="lazy" src="img/practica.webp" width="640" height="906" alt="Un ejercicio de práctica sobre función lineal"></div><b>Intensificá</b>Diagnóstico, ruta personalizada, práctica con pistas y modelo de examen en cada capítulo.</li>
+      <li><div class="marco" style="--f:#cfe0fb"><img class="solo" loading="lazy" src="img/video.webp" width="540" height="960" alt="Un video corto: una proporcionalidad con parte fija"></div><b>Casi 300 videos cortos</b>Las ideas del libro, en movimiento.</li>
+      <li><div class="marco" style="--f:#fbdcc4"><img class="solo" loading="lazy" src="img/ejercicios.webp" width="640" height="905" alt="Hoja de ejercicios del capítulo 9, con gráficos"></div><b>Guías de ejercicios</b>Una por capítulo, con respuestas, para usar en pantalla o imprimir.</li>
+    </ul>
+  </section>
+
+  <section id="libros"><h2>Elegí tu libro</h2></section>
+  <div class="libros">
+<article id="m1" style="--c:#1f4fc4">
+<h3><span>Matemática</span> 1</h3>
+<p>Números enteros y racionales, ecuaciones, proporcionalidad, triángulos, Pitágoras y estadística.</p>
+<nav aria-label="Matemática 1"><a class="lleno" href="matematica-1/intensifica/">Intensificá</a><a href="matematica-1/ejercicios/">Ejercicios</a><a href="matematica-1/">Videos</a></nav>
+</article>
+<article id="m2" style="--c:#a8246a">
+<h3><span>Matemática</span> 2</h3>
+<p>Potencias, irracionales, rectas y sistemas, semejanza, cuerpos y probabilidad.</p>
+<nav aria-label="Matemática 2"><a class="lleno" href="matematica-2/intensifica/">Intensificá</a><a href="matematica-2/ejercicios/">Ejercicios</a><a href="matematica-2/">Videos</a></nav>
+</article>
+<article id="m3" style="--c:#08706a">
+<h3><span>Matemática</span> 3</h3>
+<p>Radicales, función cuadrática, trigonometría, combinatoria y probabilidad condicional.</p>
+<nav aria-label="Matemática 3"><a class="lleno" href="matematica-3/intensifica/">Intensificá</a><a href="matematica-3/ejercicios/">Ejercicios</a><a href="matematica-3/">Videos</a></nav>
+</article>
+<article id="m4" style="--c:#b04408">
+<h3><span>Matemática</span> 4</h3>
+<p>Sucesiones, exponencial y logaritmos, polinomios, seno y coseno, lugares geométricos.</p>
+<nav aria-label="Matemática 4"><a class="lleno" href="matematica-4/intensifica/">Intensificá</a><a href="matematica-4/ejercicios/">Ejercicios</a><a href="matematica-4/">Videos</a></nav>
+</article>
+<article id="m5" style="--c:#5b35a8">
+<h3><span>Matemática</span> 5</h3>
+<p>Funciones, límite y derivada, vectores, cónicas, números complejos y distribución normal.</p>
+<nav aria-label="Matemática 5"><a class="lleno" href="matematica-5/intensifica/">Intensificá</a><a href="matematica-5/ejercicios/">Ejercicios</a><a href="matematica-5/">Videos</a></nav>
+</article>
+  </div>
 </main>
 
-<footer>Los libros de Matemática son de Editorial Aula Taller.</footer>
+<footer><p><b>Serie Matemática</b>Editorial Aula Taller<br>Autor: Prof. Alexis Marcelo Perissé</p><img src="conejo.png" alt="El Conejo Matemático"></footer>
 </body>
 </html>
