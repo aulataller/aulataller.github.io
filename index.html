@@ -44,7 +44,8 @@ h1{font-size:clamp(44px,8.2vw,118px);letter-spacing:-.05em;line-height:.95}
 .correo{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:18px;text-underline-offset:4px;overflow-wrap:anywhere}
 
 .video{background:#111;color:#fff;display:grid;gap:28px}.video[hidden]{display:none}
-.video video,.video .lugar{width:100%;aspect-ratio:16/9;background:#2a2a2a;border-radius:12px;display:grid;place-items:center}
+.video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#111;border-radius:12px}
+.cine{position:relative}.cine button{position:absolute;left:5.7%;bottom:9%;display:inline-flex;align-items:center;gap:8px;min-height:clamp(44px,4vw,56px);padding:0 clamp(16px,2vw,26px);border:0;border-radius:8px;background:var(--azul);color:#fff;font-family:inherit;font-weight:600;font-size:clamp(16px,1.5vw,20px);cursor:pointer}
 
 .dentro{background:var(--azul);color:#fff}
 .pasos{display:grid;gap:36px;margin-top:clamp(28px,3.5vw,52px)}
@@ -111,11 +112,10 @@ footer img{width:120px;height:130px;object-fit:cover;object-position:top}
 </header>
 
 <main>
-  <!-- VIDEO DE PRESENTACIÓN. Cuando esté: poner img/presentacion.mp4 y su imagen, cambiar el .lugar por
-       <video controls playsinline preload="none" poster="img/presentacion.jpg" src="img/presentacion.mp4"></video> y sacar "hidden". -->
-  <section class="video" id="video" hidden>
+  <section class="video" id="video">
     <div><h2>Conocé la serie</h2><p>Cómo son los libros y cómo se usan, en un video corto.</p></div>
-    <div class="lugar">Acá va el video</div>
+    <div class="cine"><video playsinline preload="none" width="1920" height="1080" poster="img/presentacion.jpg?v=6fc1dbf2" src="img/presentacion.mp4?v=07aa056f" aria-label="Video de presentación de la Serie Matemática"></video><button type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 3v18l15-9z" fill="currentColor"/></svg>Ver el video</button></div>
+    <script>{const b=document.querySelector(".cine button"),v=b.previousElementSibling;b.onclick=()=>{b.remove();v.controls=true;v.play();v.focus()}}</script>
   </section>
 
   <section class="dentro">
