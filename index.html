@@ -36,6 +36,13 @@ h1{font-size:clamp(44px,8.2vw,118px);letter-spacing:-.05em;line-height:.95}
 .tapas a{flex:0 0 auto;width:44%;margin-left:-30%;box-shadow:-6px 0 18px #0005;transition:transform .2s}
 .tapas a:first-child{margin-left:0}
 
+.comprar{display:inline-flex;align-items:center;justify-content:center;min-height:52px;margin-top:16px;padding:0 28px;border-radius:8px;background:var(--azul);color:#fff;font-weight:600;font-size:18px;text-decoration:none}
+.comprar:hover{text-decoration:underline;text-underline-offset:4px}
+.cierre{background:#111;color:#fff;display:grid;gap:40px 6vw}
+.cierre .comprar{background:#fff;color:#111;margin-top:22px}
+.cierre h3{font-size:26px;letter-spacing:-.03em;line-height:1.15}.cierre h3+p{margin-top:8px}
+.correo{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:18px;text-underline-offset:4px;overflow-wrap:anywhere}
+
 .video{background:#111;color:#fff;display:grid;gap:28px}.video[hidden]{display:none}
 .video video,.video .lugar{width:100%;aspect-ratio:16/9;background:#2a2a2a;border-radius:12px;display:grid;place-items:center}
 
@@ -74,13 +81,14 @@ footer img{width:120px;height:130px;object-fit:cover;object-position:top}
   .tapas{gap:clamp(12px,1.6vw,26px)}
   .tapas a,.tapas a:first-child{flex:1;width:auto;margin:0;box-shadow:0 12px 26px #0004}
   .pasos,.enlinea ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+  .cierre{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:end}
   .video{grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;gap:5vw}
 }
 @media(max-width:1099px) and (min-width:760px){nav a{flex:0 0 150px}}
 @media(min-width:1100px){
   .libros{grid-template-columns:repeat(5,minmax(0,1fr))}
   article{padding:34px clamp(16px,1.6vw,28px) 40px}
-  h3 span{display:block;font-size:22px;letter-spacing:-.03em}h3{font-size:84px;line-height:.95}
+  article h3 span{display:block;font-size:22px;letter-spacing:-.03em}article h3{font-size:84px;line-height:.95}
   nav{flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tapas a{transition:none}}
@@ -91,7 +99,7 @@ footer img{width:120px;height:130px;object-fit:cover;object-position:top}
   <div class="arriba"><span>Editorial Aula Taller</span><a href="#libros">Ya tengo el libro</a></div>
   <div class="titulo">
     <h1>Serie Matemática</h1>
-    <p><b>Explorar, entender, crear.</b>Cinco libros para la escuela secundaria.</p>
+    <div><p><b>Explorar, entender, crear.</b>Cinco libros para la escuela secundaria.</p><a class="comprar" href="https://www.aulataller.com/ventas.htm">Comprar</a></div>
   </div>
   <div class="tapas">
 <a href="#m1"><img src="img/tapa-1.webp" width="640" height="896" alt="Tapa de Matemática 1"></a>
@@ -158,6 +166,11 @@ footer img{width:120px;height:130px;object-fit:cover;object-position:top}
 <nav aria-label="Matemática 5"><a class="lleno" href="matematica-5/intensifica/">Intensificá</a><a href="matematica-5/ejercicios/">Ejercicios</a><a href="matematica-5/">Videos</a></nav>
 </article>
   </div>
+
+  <section class="cierre" id="comprar">
+    <div><h2>Comprá los libros</h2><p>Los pedidos se hacen en la página de la editorial.</p><a class="comprar" href="https://www.aulataller.com/ventas.htm">Comprar en la editorial</a></div>
+    <div><h3>Escribile al autor</h3><p>Prof. Alexis Marcelo Perissé</p><a class="correo" href="mailto:alexisfilosofia@gmail.com">alexisfilosofia@gmail.com</a></div>
+  </section>
 </main>
 
 <footer><p><b>Serie Matemática</b>Editorial Aula Taller<br>Autor: Prof. Alexis Marcelo Perissé</p><img src="conejo.png" alt="El Conejo Matemático"></footer>
