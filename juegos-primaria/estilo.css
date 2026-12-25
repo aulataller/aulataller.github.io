@@ -1,0 +1,24 @@
+*{box-sizing:border-box;min-width:0}:root{color-scheme:only light;--n:#22252e;--g:#5a6070}
+body{margin:0;background:#fff;color:var(--n);font:18px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.btn,.gr b{font-family:Fredoka,system-ui,sans-serif;font-weight:600;line-height:1.12;text-wrap:balance}h1,h2,h3,p{margin:0}
+a{color:inherit}:focus-visible{outline:3px solid #22252e;outline-offset:3px}
+header{background:var(--c);border-bottom:7px solid var(--co);color:var(--t);padding:12px 18px 24px}header>div,main{max-width:940px;margin:0 auto}header>div{max-width:904px}
+header :focus-visible{outline-color:currentColor}
+.mig{display:flex;flex-wrap:wrap;gap:0 18px;font-weight:600;font-size:16px;margin-bottom:12px}.mig a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+h1{font-size:clamp(34px,7vw,54px)}header h1+p{margin-top:10px;font-size:clamp(18px,2.4vw,21px);max-width:38em}
+main{padding:26px 18px 50px}h2{font-size:26px;margin:32px 0 12px;color:var(--k)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:56px;padding:12px 22px;border-radius:18px;font-size:20px;text-align:center;text-decoration:none;background:var(--c);color:var(--t);border-bottom:6px solid var(--co)}.btn:hover{filter:brightness(1.07)}
+.btn+p,.nota{font-size:16px;color:var(--g);margin-top:10px}
+.juegos,.grados{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.ju{display:grid;grid-template-columns:104px 1fr;height:100%;text-decoration:none;border:3px solid var(--c);border-radius:20px;overflow:hidden;background:#fff}
+.ju .v{background:var(--c);padding:10px 10px 0;overflow:hidden;display:flex}.ju img{display:block;width:100%;height:118px;object-fit:cover;object-position:top;border-radius:5px 5px 0 0;background:#fff;align-self:flex-end}
+.ju div{padding:12px 14px 14px}.ju h3{font-size:22px;color:var(--k)}.ju p{font-size:16px;line-height:1.35;margin-top:4px}.ju small{display:block;font-size:15px;font-weight:600;color:var(--g);margin-top:6px}.ju:hover h3,.gr:hover b{text-decoration:underline;text-underline-offset:4px}
+.gr{display:block;height:100%;text-decoration:none;background:var(--c);color:var(--t);border-bottom:7px solid var(--co);border-radius:22px;padding:16px 20px 18px}.gr b{font-size:30px;display:block}.gr span{font-size:16px;line-height:1.4;display:block;margin-top:6px}
+.dat{display:grid;gap:14px 28px;margin:0}.dat dt{font-weight:700;color:var(--k);font-size:16px}.dat dd{margin:0}
+ol.pa{margin:0;padding:0;list-style:none;counter-reset:n}.pa li{counter-increment:n;position:relative;padding:4px 0 10px 46px}.pa li::before{content:counter(n);position:absolute;left:0;top:2px;width:32px;height:32px;border-radius:11px;display:grid;place-items:center;background:var(--c);color:var(--t);font:600 18px/1 Fredoka,sans-serif}
+.hojas{display:flex;gap:14px;overflow-x:auto;padding:4px 4px 14px;margin:0 -4px;scroll-snap-type:x proximity}.hojas img{display:block;flex:none;width:min(62vw,250px);height:auto;border:1px solid #c9cdd6;border-radius:6px;scroll-snap-align:start}
+.fr{display:inline-block;vertical-align:middle;text-align:center;font-size:.8em;line-height:1.1;margin:0 .15em}.fr i{display:block;font-style:normal;padding:0 .15em}.fr i+i{border-top:1.5px solid}
+.sig{display:grid;gap:10px;margin-top:36px}.sig a{display:flex;align-items:center;min-height:52px;padding:10px 16px;border:3px solid #d5d9e2;border-radius:16px;font-weight:600;text-decoration:none}.sig a:hover{border-color:var(--k)}
+footer{border-top:1px solid #d5d9e2;padding:20px 18px 34px;text-align:center;font-size:16px;color:var(--g)}
+@media(min-width:720px){.juegos,.grados,.sig{grid-template-columns:1fr 1fr}.dat{grid-template-columns:1fr 1fr}.sig a:last-child{justify-content:flex-end;text-align:right}.abrir{max-width:420px}}
+@media print{.hojas,.sig,.btn{display:none}}
