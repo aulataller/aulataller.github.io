@@ -1,7 +1,7 @@
 # Juegos para la clase de matemática
 
 55 juegos para la escuela primaria, de 1.º a 7.º grado, con reglas, cartas y tableros a color para imprimir.
-Autor: Prof. Alexis Marcelo Perissé.
+© 2026 Alexis Marcelo Perissé. Uso libre en el aula, prohibida su venta.
 
 Cada juego tiene su página, y su código QR apunta a esa página:
 

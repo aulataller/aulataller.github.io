@@ -11,7 +11,7 @@ from PIL import Image
 ap=argparse.ArgumentParser(); ap.add_argument('pdf'); ap.add_argument('--base',default='https://aperisse.com.ar/juegos-primaria/')
 A=ap.parse_args(); BASE=A.base.rstrip('/')+'/'; PDF=pathlib.Path(A.pdf); S=pathlib.Path(__file__).resolve().parent.parent
 J=json.loads((S/'tools/juegos.json').read_text())
-AUTOR='Prof. Alexis Marcelo Perissé'
+AVISO='© 2026 Alexis Marcelo Perissé. Uso libre en el aula, prohibida su venta.'
 GC={1:'#007F8C',2:'#C24600',3:'#1450A8',4:'#6A2C9E',5:'#0A8048',6:'#D61F6E',7:'#D0112B'}
 def slug(s):
     s=re.sub(r'(?<=\d)\.(?=\d)','',s)
@@ -61,7 +61,7 @@ def pagina(ruta,titulo,desc,color,cab,cuerpo,img=None):
 <meta name="description" content="{e(desc)}"><meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}">{og}
 <link rel="canonical" href="{BASE}{ruta}"><link rel="icon" href="{r}icono.svg">{FU}<link rel="stylesheet" href="{r}estilo.css"></head>
 <body style="{colores(color)}"><header><div>{cab}</div></header>
-<main>{cuerpo}</main><footer>{AUTOR}</footer></body></html>
+<main>{cuerpo}</main><footer>{AVISO}</footer></body></html>
 ''')
 def kb(p): v=p.stat().st_size/1024; return f'{v:.0f} KB' if v<1000 else f'{v/1024:.1f} MB'.replace('.',',')
 def hojas(j):
@@ -103,6 +103,6 @@ pagina('',TIT,f'{len(J)} juegos de matemática para la escuela primaria, de 1.º
  f'<h1 style="margin-top:14px">{TIT}</h1><p>{len(J)} juegos para la escuela primaria, con las reglas, las cartas y los tableros listos para imprimir.</p>',
  '<h2 style="margin-top:0">Elegí el grado</h2><ul class="grados">'+''.join(f'<li style="{colores(GC[g])}"><a class="gr" href="{g}/index.html"><b>{g}.º grado</b><span>{", ".join(j["nombre"] for j in J if j["g"]==g)}</span></a></li>' for g in range(1,8))+'</ul>','4/batalla-naval/2.webp')
 # Hoja con todos los QR, para copiar o imprimir
-css='@page{size:A4;margin:12mm}*{box-sizing:border-box}body{margin:0;font:600 10pt/1.2 Figtree,sans-serif;color:#151515}section{break-after:page}section:last-child{break-after:auto}h1{font:600 20pt/1 Fredoka,sans-serif;margin:0 0 6mm}.q{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm 6mm}.q div{text-align:center;break-inside:avoid}.q img{display:block;width:44mm;margin:0 auto}.q small{display:block;font:400 7pt/1.2 Figtree,sans-serif;overflow-wrap:anywhere;margin-top:1mm}'
-(S/'qr/index.html').write_text(f'<!DOCTYPE html><html lang="es-AR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Códigos QR de los juegos</title>{FU}<style>{css}</style><body>'+''.join(f'<section><h1>{g}.º grado</h1><div class="q">'+''.join(f'<div><img src="{j["g"]}-{j["cap"]:02d}-{j["slug"]}.svg" alt="">{j["nombre"]}<small>{re.sub("^https?://","",BASE)}{j["ruta"]}</small></div>' for j in J if j['g']==g)+'</div></section>' for g in range(1,8))+'</body></html>')
+css='@page{size:A4;margin:12mm}*{box-sizing:border-box}body{margin:0;font:600 10pt/1.2 Figtree,sans-serif;color:#151515}section{break-after:page}section:last-child{break-after:auto}h1{font:600 20pt/1 Fredoka,sans-serif;margin:0 0 6mm}.q{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm 6mm}.q div{text-align:center;break-inside:avoid}.q img{display:block;width:44mm;margin:0 auto}.q small{display:block;font:400 7pt/1.2 Figtree,sans-serif;overflow-wrap:anywhere;margin-top:1mm}p{font:400 8pt Figtree,sans-serif;margin:5mm 0 0}'
+(S/'qr/index.html').write_text(f'<!DOCTYPE html><html lang="es-AR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Códigos QR de los juegos</title>{FU}<style>{css}</style><body>'+''.join(f'<section><h1>{g}.º grado</h1><div class="q">'+''.join(f'<div><img src="{j["g"]}-{j["cap"]:02d}-{j["slug"]}.svg" alt="">{j["nombre"]}<small>{re.sub("^https?://","",BASE)}{j["ruta"]}</small></div>' for j in J if j['g']==g)+f'</div><p>{AVISO}</p></section>' for g in range(1,8))+'</body></html>')
 print(len(J),'juegos, base',BASE)
