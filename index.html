@@ -46,9 +46,12 @@ figcaption{margin-bottom:16px}
 figcaption b,.enlinea b{display:block;font-size:26px;font-weight:900;letter-spacing:-.03em;line-height:1.15;margin-bottom:4px}
 
 .enlinea ul{list-style:none;margin:clamp(28px,3.5vw,52px) 0 0;padding:0;display:grid;gap:40px}
-.marco{height:clamp(250px,21.5vw,330px);margin-bottom:18px;border-radius:14px;background:var(--f);display:flex;justify-content:center;gap:12px;padding:22px 16px 0;overflow:hidden}
+.enlinea li{display:flex;flex-direction:column}.enlinea li p{flex:1;margin-bottom:18px}
+.marco{height:clamp(270px,23vw,350px);border-radius:14px;background:var(--f);display:flex;justify-content:center;gap:12px;padding:22px 16px 0;overflow:hidden}
 .marco img{align-self:flex-start;width:min(48%,230px);border-radius:10px 10px 0 0;box-shadow:0 8px 24px #0003;background:#fff}
-.marco .solo{width:min(74%,290px)}
+.marco .solo{width:min(84%,340px)}
+.tres{gap:0;padding:0;align-items:center}.tres img{flex:none;align-self:center;width:30%;border-radius:8px}.tres img:nth-child(2){width:34%;margin:0 1.2%}
+.mosaico{padding:0}.marco.mosaico img{width:100%;height:100%;object-fit:cover;border-radius:0}
 
 .libros{display:grid;padding:0}
 article{background:var(--c);color:#fff;padding:30px var(--lado) 34px;display:flex;flex-direction:column;gap:12px}
@@ -111,19 +114,19 @@ footer img{width:120px;height:130px;object-fit:cover;object-position:top}
     <h2>Así son los libros por dentro</h2>
     <p>Invitan a descubrir por qué funcionan las reglas, a hacerse buenas preguntas, a imaginar respuestas y a ponerlas a prueba.</p>
     <div class="pasos">
-      <figure><figcaption><b>Explorar</b>Cada capítulo abre con una pregunta.</figcaption><img loading="lazy" src="img/pagina-explorar.webp" width="840" height="1176" alt="Apertura del capítulo 9 de Matemática 1: lavar 1 prenda sale $9.000 y lavar 2 sale $12.000. ¿Cómo puede ser?"></figure>
-      <figure><figcaption><b>Entender</b>Las ideas se ven en gráficos y dibujos.</figcaption><img loading="lazy" src="img/pagina-entender.webp" width="840" height="1176" alt="Página sobre función lineal, con un gráfico de barras y un gráfico de rectas"></figure>
-      <figure><figcaption><b>Crear</b>Cada bloque cierra con un proyecto.</figcaption><img loading="lazy" src="img/pagina-crear.webp" width="840" height="1176" alt="Proyecto integrador: agua de lluvia para la huerta"></figure>
+      <figure><figcaption><b>Explorar</b>Cada capítulo abre con una pregunta.</figcaption><img loading="lazy" src="img/pagina-explorar.webp" width="840" height="1176" alt="Apertura del capítulo 12 de Matemática 1: una baldosa cuadrada mide 1 metro justo de lado. Con una regla muy buena, ¿puedo medir justo su diagonal?"></figure>
+      <figure><figcaption><b>Entender</b>Las ideas se ven en gráficos y dibujos.</figcaption><img loading="lazy" src="img/pagina-entender.webp" width="840" height="1176" alt="Página del teorema de Pitágoras, con los cuadrados construidos sobre los lados de un triángulo"></figure>
+      <figure><figcaption><b>Crear</b>Cada bloque cierra con un proyecto.</figcaption><img loading="lazy" src="img/pagina-crear.webp" width="840" height="1176" alt="Proyecto integrador: un cantero elevado para la huerta"></figure>
     </div>
   </section>
 
   <section class="enlinea">
-    <h2>El libro sigue en el celular</h2>
-    <p>Se abre con los códigos QR del libro, sin registrarse.</p>
+    <h2>El libro sigue más allá del papel</h2>
+    <p>Se abre en el celular con los códigos QR del libro, sin registrarse.</p>
     <ul>
-      <li><div class="marco" style="--f:#f6d9e8"><img loading="lazy" src="img/ruta.webp" width="640" height="906" alt="Mi ruta: los temas del capítulo, en orden"><img loading="lazy" src="img/practica.webp" width="640" height="906" alt="Un ejercicio de práctica sobre función lineal"></div><b>Intensificá</b>Diagnóstico, ruta personalizada, práctica con pistas y modelo de examen en cada capítulo.</li>
-      <li><div class="marco" style="--f:#cfe0fb"><img class="solo" loading="lazy" src="img/video.webp" width="540" height="960" alt="Un video corto: una proporcionalidad con parte fija"></div><b>Casi 300 videos cortos</b>Las ideas del libro, en movimiento.</li>
-      <li><div class="marco" style="--f:#fbdcc4"><img class="solo" loading="lazy" src="img/ejercicios.webp" width="640" height="905" alt="Hoja de ejercicios del capítulo 9, con gráficos"></div><b>Guías de ejercicios</b>Una por capítulo, con respuestas, para usar en pantalla o imprimir.</li>
+      <li><b>Intensificá</b><p>Diagnóstico, ruta personalizada, resúmenes, práctica con pistas y modelo de examen en cada capítulo.</p><div class="marco tres" style="--f:#bdeedb"><img loading="lazy" src="img/ruta.webp" width="520" height="736" alt="Mi ruta: los temas del capítulo, en orden"><img loading="lazy" src="img/resumen.webp" width="520" height="736" alt="Resumen del teorema de Pitágoras, con un dibujo y un ejemplo"><img loading="lazy" src="img/practica.webp" width="520" height="736" alt="Un ejercicio de práctica: calcular el lado que falta de un triángulo"></div></li>
+      <li><b>Videos cortos</b><p>Las ideas de cada capítulo, en movimiento: cubos que se arman, figuras que giran, curvas que se dibujan solas.</p><div class="marco mosaico"><img loading="lazy" src="img/video.webp" width="880" height="700" alt="Muchos videos del libro: cubos, polígonos, un cono cortado, el teorema de Pitágoras"></div></li>
+      <li><b>Guías de ejercicios</b><p>Una por capítulo, a todo color y con respuestas, para usar en pantalla o imprimir.</p><div class="marco" style="--f:#ffd3ad"><img class="solo" loading="lazy" src="img/ejercicios.webp" width="840" height="1188" alt="Guía de ejercicios a color del capítulo de Pitágoras"></div></li>
     </ul>
   </section>
 
