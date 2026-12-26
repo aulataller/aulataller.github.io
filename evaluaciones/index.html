@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es-AR"><head><meta charset="utf-8"><title>Armador de evaluaciones · Serie Matemática</title>
-<meta name="description" content="Armá tus evaluaciones al instante con respuestas para corregir. Matemática 1 a 5, en PDF, con temas A y B. Gratis y sin registrarse.">
+<meta name="description" content="Armá tus evaluaciones al instante con respuestas para corregir. Matemática 1 a 3, en PDF, con temas A y B. Gratis y sin registrarse.">
 <meta property="og:title" content="Armador de evaluaciones · Serie Matemática">
 <meta property="og:description" content="Armá tus evaluaciones al instante con respuestas para corregir.">
 <meta property="og:image" content="https://aperisse.com.ar/img/evaluaciones.webp">
@@ -35,7 +35,7 @@ h1{font-size:32px;line-height:1.05;margin:0 0 4px;font-weight:700}h2{font-size:2
 </style>
 <main>
 <p class="sub" style="margin-bottom:10px"><a href="../">Serie Matemática</a></p><h1>Armador de evaluaciones</h1><p class="sub">Elegí el libro y los temas, y sale la hoja, con las respuestas aparte.</p>
-<div class="fila libro"><span id="r-lib">Matemática</span><span class="seg" id="lib" role="group" aria-labelledby="r-lib"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></span></div>
+<div class="fila libro"><span id="r-lib">Matemática</span><span class="seg" id="lib" role="group" aria-labelledby="r-lib"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4" hidden>4</button><button data-v="5" hidden>5</button></span></div>
 <h2>Capítulos</h2><div id="caps"></div>
 <div class="fila"><span>Ejercicios</span><span class="paso"><button id="menos" aria-label="Un ejercicio menos">−</button><output id="cant">5</output><button id="mas" aria-label="Un ejercicio más">+</button></span></div>
 <div class="fila"><span>Dificultad</span><span class="seg" id="dif"><button data-v="1">Básica</button><button data-v="0">Mezcla</button><button data-v="3">Alta</button></span></div>
@@ -172,6 +172,8 @@ function armar(){E.items=[];for(let i=0;i<E.n;i++){const x=elegir();if(x)E.items
 const seg=(id,k)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===E[k]));
 const num=x=>String(x).replace('.',',');
 function pinta(){
+  // Matemática 4 y 5 no se ofrecen: aparecen solo si se llega con ?libro=4 o 5, o con una evaluación ya empezada
+  if(E.libro>3)document.querySelector(`#lib [data-v="${E.libro}"]`).hidden=false;
   capitulos();seg('lib','libro');$('cant').textContent=E.n;seg('dif','dif');seg('temas','temas');seg('esp','esp');
   for(const k of['tit','esc','cur','fec'])if(document.activeElement!==$('c-'+k))$('c-'+k).value=E[k];
   $('lista').replaceChildren(...E.items.map((x,i)=>{const c=cont(x,'a'),li=el('li'),h=el('div','cab'),la=el('label'),inp=el('input');
