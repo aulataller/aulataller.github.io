@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Serie Matemática · Ediciones del Aula Taller</title>
-<meta name="description" content="Serie Matemática, de Ediciones del Aula Taller: cinco libros para la escuela secundaria, con videos, ejercicios y un espacio en internet para cada capítulo.">
+<meta name="description" content="Serie Matemática, de Ediciones del Aula Taller: tres libros para la escuela secundaria, con videos, ejercicios y un espacio en internet para cada capítulo.">
 <meta property="og:title" content="Serie Matemática · Ediciones del Aula Taller">
-<meta property="og:description" content="Explorar, entender, crear. Cinco libros para la escuela secundaria.">
-<meta property="og:image" content="https://aperisse.com.ar/img/compartir.png?v=3">
+<meta property="og:description" content="Explorar, entender, crear. Tres libros para la escuela secundaria.">
+<meta property="og:image" content="https://aperisse.com.ar/img/compartir.png?v=4">
 <link rel="icon" href="conejo.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;900&display=swap">
@@ -33,7 +33,7 @@ h1{font-size:clamp(44px,8.2vw,118px);letter-spacing:-.05em;line-height:.95}
 .titulo p{font-size:clamp(18px,1.6vw,22px);line-height:1.4}
 .titulo b{display:block;font-size:1.25em;font-weight:900;letter-spacing:-.03em}
 .tapas{display:flex}
-.tapas a{flex:0 0 auto;width:44%;margin-left:-30%;box-shadow:-6px 0 18px #0005;transition:transform .2s}
+.tapas a{flex:0 0 auto;width:44%;margin-left:-16%;box-shadow:-6px 0 18px #0005;transition:transform .2s}
 .tapas a:first-child{margin-left:0}
 
 .comprar{display:inline-flex;align-items:center;justify-content:center;min-height:52px;margin-top:16px;padding:0 28px;border-radius:8px;background:var(--azul);color:#fff;font-weight:600;font-size:18px;text-decoration:none}
@@ -88,12 +88,16 @@ footer img{width:120px;height:130px;object-fit:cover;object-position:top}
   .docentes{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:5vw}
   .video{grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;gap:5vw}
 }
-@media(max-width:1099px) and (min-width:760px){nav a{flex:0 0 150px}}
-@media(min-width:1100px){
-  .libros{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(min-width:760px){
+  .libros{grid-template-columns:repeat(3,minmax(0,1fr))}
   article{padding:34px clamp(16px,1.6vw,28px) 40px}
   article h3 span{display:block;font-size:22px;letter-spacing:-.03em}article h3{font-size:84px;line-height:.95}
   nav{flex-direction:column}
+}
+@media(min-width:900px){
+  header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:4vw;align-items:center}
+  .arriba{grid-column:1/-1}.titulo{grid-template-columns:minmax(0,1fr);gap:24px}
+  h1{font-size:clamp(60px,6.9vw,112px)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tapas a{transition:none}}
 </style>
@@ -103,21 +107,19 @@ footer img{width:120px;height:130px;object-fit:cover;object-position:top}
   <div class="arriba"><span>Ediciones del Aula Taller</span><a href="#libros">Ya tengo el libro</a></div>
   <div class="titulo">
     <h1>Serie Matemática</h1>
-    <div><p><b>Explorar, entender, crear.</b>Cinco libros para la escuela secundaria.</p><a class="comprar" href="https://www.aulataller.com/ventas.htm">Comprar</a></div>
+    <div><p><b>Explorar, entender, crear.</b>Tres libros para la escuela secundaria.</p><a class="comprar" href="https://www.aulataller.com/ventas.htm">Comprar</a></div>
   </div>
   <div class="tapas">
 <a href="#m1"><img src="img/tapa-1.webp?v=4d792b27" width="640" height="896" alt="Tapa de Matemática 1"></a>
 <a href="#m2"><img src="img/tapa-2.webp?v=4673f553" width="640" height="896" alt="Tapa de Matemática 2"></a>
 <a href="#m3"><img src="img/tapa-3.webp?v=3e0f8e9c" width="640" height="896" alt="Tapa de Matemática 3"></a>
-<a href="#m4"><img src="img/tapa-4.webp?v=700dee31" width="640" height="896" alt="Tapa de Matemática 4"></a>
-<a href="#m5"><img src="img/tapa-5.webp?v=87ae89a3" width="640" height="896" alt="Tapa de Matemática 5"></a>
   </div>
 </header>
 
 <main>
   <section class="video" id="video">
     <div><h2>Conocé la serie</h2><p>Cómo son los libros y cómo se usan, en un video corto.</p></div>
-    <div class="cine"><video playsinline preload="none" width="1920" height="1080" poster="img/presentacion.jpg?v=6fc1dbf2" src="img/presentacion.mp4?v=9cdd7e38" aria-label="Video de presentación de la Serie Matemática"></video><button type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 3v18l15-9z" fill="currentColor"/></svg>Ver el video</button></div>
+    <div class="cine"><video playsinline preload="none" width="1920" height="1080" poster="img/presentacion.jpg?v=6fc1dbf2" src="img/presentacion.mp4?v=796777f1" aria-label="Video de presentación de la Serie Matemática"></video><button type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 3v18l15-9z" fill="currentColor"/></svg>Ver el video</button></div>
     <script>{const b=document.querySelector(".cine button"),v=b.previousElementSibling;b.onclick=()=>{b.remove();v.controls=true;v.play();v.focus()}}</script>
   </section>
 
@@ -136,7 +138,7 @@ footer img{width:120px;height:130px;object-fit:cover;object-position:top}
     <p>Se abre en el celular con los códigos QR del libro, sin registrarse.</p>
     <ul>
       <li><b>Intensificá</b><p>Diagnóstico, ruta personalizada, resúmenes, práctica con pistas y modelo de examen en cada capítulo.</p><div class="marco tres" style="--f:#bdeedb"><img loading="lazy" src="img/ruta.webp?v=2f543ab0" width="520" height="736" alt="Mi ruta: los temas del capítulo, en orden"><img loading="lazy" src="img/resumen.webp?v=838fbd48" width="520" height="736" alt="Resumen del teorema de Pitágoras, con un dibujo y un ejemplo"><img loading="lazy" src="img/practica.webp?v=2a882e3a" width="520" height="736" alt="Un ejercicio de práctica: calcular el lado que falta de un triángulo"></div></li>
-      <li><b>Videos cortos</b><p>Las ideas de cada capítulo, en movimiento: cubos que se arman, figuras que giran, curvas que se dibujan solas.</p><div class="marco mosaico"><img loading="lazy" src="img/video.webp?v=1ff4aa71" width="880" height="700" alt="Muchos videos del libro: cubos, polígonos, un cono cortado, el teorema de Pitágoras"></div></li>
+      <li><b>Videos cortos</b><p>Las ideas de cada capítulo, en movimiento: cubos que se arman, figuras que giran, curvas que se dibujan solas.</p><div class="marco mosaico"><img loading="lazy" src="img/video.webp?v=329d3d0b" width="880" height="700" alt="Muchos videos del libro: cubos, poliedros, un cono, el teorema de Pitágoras"></div></li>
       <li><b>Guías de ejercicios</b><p>Una por capítulo, a todo color y con respuestas, para usar en pantalla o imprimir.</p><div class="marco" style="--f:#ffd3ad"><img class="solo" loading="lazy" src="img/ejercicios.webp?v=61ad27ae" width="840" height="1188" alt="Guía de ejercicios a color del capítulo de Pitágoras"></div></li>
     </ul>
   </section>
@@ -162,16 +164,6 @@ footer img{width:120px;height:130px;object-fit:cover;object-position:top}
 <h3><span>Matemática</span> 3</h3>
 <p>Radicales, función cuadrática, trigonometría, combinatoria y probabilidad condicional.</p>
 <nav aria-label="Matemática 3"><a class="lleno" href="matematica-3/intensifica/">Intensificá</a><a href="matematica-3/ejercicios/">Ejercicios</a><a href="matematica-3/">Videos</a><a href="evaluaciones/?libro=3">Evaluaciones</a></nav>
-</article>
-<article id="m4" style="--c:#b04408">
-<h3><span>Matemática</span> 4</h3>
-<p>Sucesiones, exponencial y logaritmos, polinomios, seno y coseno, lugares geométricos.</p>
-<nav aria-label="Matemática 4"><a class="lleno" href="matematica-4/intensifica/">Intensificá</a><a href="matematica-4/ejercicios/">Ejercicios</a><a href="matematica-4/">Videos</a><a href="evaluaciones/?libro=4">Evaluaciones</a></nav>
-</article>
-<article id="m5" style="--c:#5b35a8">
-<h3><span>Matemática</span> 5</h3>
-<p>Funciones, límite y derivada, vectores, cónicas, números complejos y distribución normal.</p>
-<nav aria-label="Matemática 5"><a class="lleno" href="matematica-5/intensifica/">Intensificá</a><a href="matematica-5/ejercicios/">Ejercicios</a><a href="matematica-5/">Videos</a><a href="evaluaciones/?libro=5">Evaluaciones</a></nav>
 </article>
   </div>
 
