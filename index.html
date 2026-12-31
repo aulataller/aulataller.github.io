@@ -37,7 +37,7 @@ h2+p{margin-top:10px;max-width:54ch}
 .lema{font-size:clamp(20px,2vw,26px);font-weight:900;letter-spacing:-.03em;margin-top:16px}
 .boton{display:inline-flex;align-items:center;justify-content:center;min-height:52px;margin-top:20px;padding:0 28px;border-radius:8px;background:var(--azul);color:#fff;font-weight:600;font-size:18px;text-decoration:none}
 .boton:hover{text-decoration:underline;text-underline-offset:4px}
-.hoja-tab{scroll-margin-top:200px}article,#video{scroll-margin-top:64px}
+.hoja-tab{scroll-margin-top:200px}article,#video,#clase{scroll-margin-top:64px}
 .dos{display:grid;gap:28px}
 .tapas{display:flex;gap:clamp(10px,1.6vw,22px)}
 .tapas a{flex:1;box-shadow:0 8px 20px #0003;transition:transform .2s}
@@ -79,6 +79,7 @@ footer img{width:105px;height:114px;object-fit:cover;object-position:top;flex:no
   article>img{width:56%}
 }
 @media(prefers-reduced-motion:reduce){.tapas a{transition:none}}
+#clase .cine button{width:clamp(44px,5vw,64px);height:clamp(44px,5vw,64px);min-height:0;padding:0 0 0 3px;justify-content:center;border-radius:50%;bottom:5%}@media(max-width:700px){#clase .cine button{bottom:2.5%}}
 </style>
 </head>
 <body>
@@ -102,9 +103,9 @@ footer img{width:105px;height:114px;object-fit:cover;object-position:top;flex:no
 </div>
 
 <div id="docentes" class="hoja-tab">
+  <section class="cielo" id="clase"><div class="caja dos"><div><h2>Una clase con el libro</h2><p>Cómo se trabaja un capítulo, en un video corto para docentes.</p></div><div class="cine"><video playsinline preload="none" width="1920" height="1080" poster="evaluaciones/docente.jpg?v=70b0f8d7" src="evaluaciones/docente.mp4?v=209c7728" aria-label="Una clase con el libro, video para docentes"></video><button type="button" aria-label="Reproducir el video"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 3v18l15-9z" fill="currentColor"/></svg></button></div></div></section>
   <section><div class="caja dos"><div><h2>Armá tus evaluaciones al instante con respuestas para corregir</h2><a class="boton" href="evaluaciones/#armador">Armar una evaluación</a></div><img class="redondo" loading="lazy" src="img/evaluaciones.webp?v=d563d262" width="1200" height="760" alt="Tres hojas en PDF: el tema A, el tema B y las respuestas de una evaluación"></div></section>
   <section class="cielo"><div class="caja dos"><div><h2>Guía docente</h2><p>Capítulo por capítulo: qué priorizar, qué errores pueden aparecer y qué preguntar. Elegí tu libro.</p></div><div class="guias"><a href="evaluaciones/?libro=1#guia"><img loading="lazy" src="evaluaciones/guia/1/tapa.webp?v=1d07248f" width="591" height="827" alt="">Matemática 1</a><a href="evaluaciones/?libro=2#guia"><img loading="lazy" src="evaluaciones/guia/2/tapa.webp?v=41fd8473" width="591" height="827" alt="">Matemática 2</a><a href="evaluaciones/?libro=3#guia"><img loading="lazy" src="evaluaciones/guia/3/tapa.webp?v=a061313e" width="591" height="827" alt="">Matemática 3</a></div></div></section>
-  <section><div class="caja"><h2>Una clase con el libro</h2><p>Cómo se trabaja un capítulo, en un video corto para docentes.</p><a class="boton" href="evaluaciones/#inicio">Ver el video</a></div></section>
 </div>
 </main>
 
@@ -115,13 +116,13 @@ function ir(){
   let d=document.getElementById(decodeURIComponent(location.hash.slice(1)))||hojas[0],h=d.closest('.hoja-tab')||hojas[0];
   hojas.forEach(x=>x.hidden=x!==h);
   tabs.forEach(t=>t.hash==='#'+h.id?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current'));
-  const v=document.querySelector('.cine video');if(h.id!=='serie')v.pause();
+  document.querySelectorAll('.cine video').forEach(v=>{if(!h.contains(v))v.pause()});
   if(d===h)scrollTo(0,0);else scrollTo(0,d.getBoundingClientRect().top+scrollY-64);
 }
 addEventListener('hashchange',ir);ir();
 document.querySelectorAll('.visor').forEach(s=>{const b=[...s.querySelectorAll('[role=tab]')],e=i=>{b.forEach((x,k)=>{x.setAttribute('aria-selected',k===i);x.tabIndex=k===i?0:-1});s.querySelectorAll('[data-i]').forEach(x=>x.hidden=+x.dataset.i!==i)};
   b.forEach((x,i)=>{x.onclick=()=>e(i);x.onkeydown=k=>{const d={ArrowRight:1,ArrowLeft:-1}[k.key];if(d){const j=(i+d+b.length)%b.length;e(j);b[j].focus()}}})});
-{const b=document.querySelector('.cine button'),v=b.previousElementSibling;b.onclick=()=>{b.remove();v.controls=true;v.play();v.focus()}}
+document.querySelectorAll('.cine button').forEach(b=>{const v=b.previousElementSibling;b.onclick=()=>{b.remove();v.controls=true;v.play();v.focus()}});
 </script>
 </body>
 </html>
